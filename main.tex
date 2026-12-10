@@ -1,0 +1,144 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=2cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+
+\begin{document}
+
+% --- CABEÇALHO / CAPA SIMPLIFICADA ---
+\begin{titlepage}
+    \centering
+    {\large \textbf{UNIVERSIDADE DO ESTADO DA BAHIA (UNEB)}}\\
+    {\normalsize Departamento de Ciências Exatas e da Terra (DCET) -- Campus I}\\
+    {\normalsize Curso de Bacharelado em Engenharia Civil}\\
+    {\normalsize Disciplina: Informática (EV0011 -- 2026.2)}\\
+    
+    \vspace{4.5cm}
+    
+    {\Large \textbf{RELATÓRIO TÉCNICO DE INVESTIGAÇÃO: CONTROLADORES LÓGICOS PROGRAMÁVEIS (CLP) NA BANCADA DIDÁTICA DL-CIM-B}}\\
+    
+    \vspace{1cm}
+    {\normalsize Atividade Avaliativa Extra -- AV3\_T1 (Tema 7)}\\
+    
+    \vspace{4.5cm}
+    
+    \textbf{Discente:} SEU NOME COMPLETO AQUI\\
+    \textbf{Matrícula:} SUA MATRÍCULA AQUI\\
+    \textbf{Docente:} Prof. Robson M. S.\\
+    
+    \vfill
+    Salvador -- BA\\
+    Dezembro de 2026
+\end{titlepage}
+
+% --- 1. INTRODUÇÃO ---
+\section{Introdução}
+A automação industrial e a Manufatura Integrada por Computador (\textit{Computer Integrated Manufacturing} -- CIM) representam pilares fundamentais da engenharia moderna, permitindo que processos produtivos operem com elevada precisão, repetibilidade e integração de dados. No centro dessa arquitetura encontra-se o Controlador Lógico Programável (CLP), dispositivo eletrônico responsável por executar a lógica de controle em tempo real a partir da leitura de sensores e do acionamento de atuadores.
+
+O presente relatório técnico tem como objetivo apresentar os resultados da investigação presencial realizada na bancada didática \textbf{DL-CIM-B}, instalada no Laboratório de Automação (INOVAMECH) da Universidade do Estado da Bahia (UNEB). O foco específico deste estudo recai sobre o \textbf{Tema 7: Controladores Lógicos Programáveis (CLP)}, analisando o hardware embarcado, o ambiente de programação, os protocolos de comunicação e as limitações operacionais do sistema, estabelecendo, por fim, paralelos diretos com aplicações práticas na Engenharia Civil.
+
+% --- 2. FUNDAMENTAÇÃO TEÓRICA ---
+\section{Fundamentação Teórica}
+De acordo com a norma internacional IEC 61131-1, um Controlador Lógico Programável é um sistema eletrônico digital projetado para operar em ambientes industriais, utilizando uma memória programável para o armazenamento interno de instruções que implementam funções específicas, tais como lógica combinacional, sequenciamento, temporização, contagem e controle aritmético.
+
+Diferentemente de computadores de propósito geral, o CLP opera por meio de um ciclo determinístico denominado \textit{ciclo de varredura} (\textit{scan cycle}), composto por quatro etapas contínuas:
+\begin{enumerate}
+    \item \textbf{Inicialização e autodiagnóstico:} verificação da integridade do hardware e da memória;
+    \item \textbf{Leitura das entradas (\textit{Inputs}):} captura do estado elétrico (digital ou analógico) proveniente dos sensores de campo;
+    \item \textbf{Execução do programa do usuário:} processamento da lógica implementada (em linguagens padronizadas pela IEC 61131-3, como \textit{Ladder}, Diagrama de Blocos de Funções ou Texto Estruturado);
+    \item \textbf{Atualização das saídas (\textit{Outputs}):} envio de sinais elétricos para o acionamento de válvulas solenoides, motores, esteiras e sinalizadores.
+\end{enumerate}
+
+% --- 3. METODOLOGIA ---
+\section{Metodologia de Investigação}
+A investigação foi conduzida presencialmente no Laboratório INOVAMECH (UNEB) e dividida em três etapas complementares:
+\begin{itemize}
+    \item \textbf{Inspeção Física e Levantamento de Hardware:} identificação dos módulos instalados no painel da bancada DL-CIM-B, mapeamento dos bornes de entrada/saída e verificação das interfaces de comunicação.
+    \item \textbf{Registro Fotográfico Autoral:} captura de imagens detalhadas do conjunto físico da bancada, das conexões elétricas do controlador e do ambiente de desenvolvimento no computador da estação.
+    \item \textbf{Entrevista Técnica:} entrevista estruturada com o estagiário responsável pelo suporte operacional do laboratório, \textbf{Miguel Silva de Almeida} (graduando do 2º semestre de Engenharia de Computação), visando compreender a configuração lógica, a topologia de rede e as restrições práticas do equipamento.
+\end{itemize}
+
+% --- 4. ANÁLISE TÉCNICA DA BANCADA DL-CIM-B ---
+\section{Análise Técnica do CLP na Bancada DL-CIM-B}
+
+\subsection{Arquitetura de Hardware e Alimentação}
+A bancada DL-CIM-B (Figura \ref{fig:bancada}) integra estações de transporte por esteira, manipulação pneumática e usinagem/montagem em mesa indexadora. O controle central dessa planta é realizado por um CLP nacional da fabricante \textbf{Altus}, modelo \textbf{Nexto Xpress XP340}, operando em conjunto com um módulo de expansão de entradas \textbf{XP101}. Todo o conjunto de controle e sinalização é alimentado em corrente contínua de \textbf{24 VDC}, padrão industrial adotado para garantir imunidade a ruídos eletromagnéticos e segurança operacional.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{bancada_geral.jpg}
+    \caption{Visão geral da bancada didática DL-CIM-B no Laboratório INOVAMECH, destacando as estações eletropneumáticas e o painel do CLP ao fundo.}
+    \label{fig:bancada}
+\end{figure}
+
+A Tabela \ref{tab:especificacoes} sintetiza a configuração de hardware e o quantitativo de pontos de Entrada/Saída (I/O) atualmente em operação na bancada, conforme verificado fisicamente nos bornes (Figuras \ref{fig:clp_frontal}, \ref{fig:entradas} e \ref{fig:saidas}) e confirmado na entrevista técnica.
+
+\begin{table}[H]
+    \centering
+    \caption{Especificações técnicas e mapeamento de I/O do sistema de controle.}
+    \label{tab:especificacoes}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Parâmetro Técnico} & \textbf{Configuração na Bancada DL-CIM-B} \\ \midrule
+        Controlador Principal & Altus Nexto Xpress XP340 \\
+        Módulo de Expansão & Altus Nexto Xpress XP101 \\
+        Tensão de Alimentação & 24 VDC \\
+        Entradas Digitais Utilizadas & 24 entradas (sensores indutivos, ópticos e fim de curso) \\
+        Entradas Analógicas Utilizadas & 1 entrada analógica \\
+        Saídas Digitais Utilizadas & 14 saídas (\texttt{Q00} a \texttt{Q07} e \texttt{Q10} a \texttt{Q15}) \\
+        Interface CLP -- Computador & Cabo de rede Ethernet (porta \texttt{ETH}) \\
+        Interface Inter-estações & Barramento industrial CANopen (bornes \texttt{CAN H/L}) \\
+        Software de Programação & MasterTool IEC XE (\textit{Mastertool X 4.1.0}) \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{clp_xp340.jpg}
+    \caption{Unidade central de processamento Altus Nexto XP340 instalada no painel da bancada.}
+    \label{fig:clp_frontal}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{clp_entradas.jpg}
+    \caption{Detalhe dos bornes superiores do XP340, evidenciando o cabeamento das entradas analógicas e digitais (\texttt{I00} a \texttt{I17}).}
+    \label{fig:entradas}
+\end{figure}
+
+\subsection{Comunicação e Ambiente de Programação}
+Conforme observado na parte inferior direita do controlador (Figura \ref{fig:saidas}), a arquitetura de comunicação divide-se em dois níveis:
+\begin{itemize}
+    \item \textbf{Nível de Supervisão e Programação:} realizado via protocolo TCP/IP por meio da interface \textbf{Ethernet (\texttt{ETH})}, conectando o CLP ao computador de engenharia da bancada.
+    \item \textbf{Nível de Campo e Intertravamento:} a comunicação entre estações distintas da planta é estabelecida através da rede industrial \textbf{CANopen} (utilizando par trançado nos bornes \texttt{CAN H} e \texttt{CAN L}), protocolo amplamente empregado por sua alta determinística e resistência a interferências.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{clp_saidas_com.jpg}
+    \caption{Bornes inferiores de saídas digitais (\texttt{Q00}--\texttt{Q17}), barramento CANopen, conector Ethernet e módulo de expansão XP101 abaixo.}
+    \label{fig:saidas}
+\end{figure}
+
+No computador do laboratório, o projeto (\texttt{PLANTA\_UNEB\_CLP\_PROJECT.project}) é gerenciado pelo software \textbf{MasterTool IEC XE} (versão 4.1.0), baseado na plataforma CODESYS. Como ilustrado na Figura \ref{fig:software}, o código é estruturado de forma modular em Unidades de Organização de Programa (\textit{POUs} -- \texttt{PRG\_01} a \texttt{PRG\_04}) escritas em linguagem \textbf{Ladder (LD)}. Na rotina analisada (\texttt{PRG\_03\_mesa\_e\_usinagem}), observa-se o uso de blocos de detecção de borda de subida (\texttt{R\_TRIG}), temporizadores (\texttt{TON}) e contatos de intertravamento (\texttt{SISTEMA\_LIGADO}, \texttt{P3\_OCUPADA}, \texttt{AVANCO\_PERMITIDO}) para garantir que o avanço da mesa só ocorra sob condições seguras de operação.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{software_mastertool.jpg}
+    \caption{Interface do software MasterTool X 4.1.0 exibindo a lógica em linguagem Ladder da rotina \texttt{PRG\_03\_mesa\_e\_usinagem}.}
+    \label{fig:software}
+\end{figure}
+
+\subsection{Confiabilidade e Limitações Operacionais}
+Segundo o relato técnico obtido na entrevista com o estagiário Miguel Silva de Almeida, o conjunto composto pelo Altus XP340 e pela expansão XP101 apresenta elevada robustez elétrica e mecânica. Os circuitos de alimentação em 24 VDC e as interfaces de comunicação (Ethernet e CANopen) não costumam apresentar falhas recorrentes ou perda de pacotes durante as aulas práticas.
+
+D
